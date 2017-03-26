@@ -66,9 +66,13 @@ In the same way that it's essentially impossible for runtime CSS to have the per
 
 Another problem that `elm-css` has which, say, [`styled-components`](https://github.com/styled-components/styled-components) does not, is that `elm-css` aspires to present a reliable interface to the enormous CSS spec. This means that `elm-css` has (and will always have) a lot of functions in it. This means that even assuming ideal Dead Code Elimination, anyone who uses `elm-css` for runtime style creation will accumulate a larger and larger JS download the more different CSS properties they happen to be using.
 
-Build-time 
+### Further Optimizations
 
-## Choosing a Winner
+It's possible to further optimize time to interaction by [separating "critical styles" from the rest](https://gomakethings.com/inlining-critical-css-for-better-web-performance/) and loading them differently.
+
+Fortunately for those who need this, it's already possible in `elm-css`.
+
+### Choosing a Winner
 
 Regardless of which approach is best in the here and now, all of the following seem worth pursuing as future goals:
 
@@ -106,10 +110,6 @@ An important question to ask about any question where the tradeoff is "one has w
 
 Conversely, if we embrace build-time CSS and ever need state-based declarations, it is easy to opt into them on a case-by-case basis.
 
+## Conclusion
+
 With all this in mind, it seems clear that **build-time CSS is the right default.** There are many significant performance benefits, and the drawbacks are both minor in comparison and easy to work around.
-
-## Further Optimizations
-
-It's possible to further optimize time to interaction by [separating "critical styles" from the rest](https://gomakethings.com/inlining-critical-css-for-better-web-performance/) and loading them differently.
-
-Fortunately for those who need this, it's already possible in `elm-css`.
