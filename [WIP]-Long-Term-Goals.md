@@ -4,11 +4,13 @@ This is where I see `elm-css` going in the long term.
 
 **tl;dr** basically like [CSS Modules](https://github.com/css-modules/css-modules), except you can define the styles in the same file as your view, yet still compile them to a separate `.css` file. (Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just classname literals.)
 
+## Background
+
 The big question is **whether styles should be assembled at build time or at runtime.** It turns out to be a complicated question with a clear answer at the end. The rest of this document explains the reasoning that leads to the conclusion.
 
 There are [a ton of different approaches to CSS styling](https://github.com/MicheleBertoli/css-in-js) that are seeing use in the industry, and it's important to consider their benefits and drawbacks.
 
-## Inline Styles
+### Inline Styles
 
 Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate `.css` file, with the possible exception of a few situational inline styles. [The presentation](https://speakerdeck.com/vjeux/react-css-in-js) calls out some shortcomings of the .css file approach:
 
@@ -30,7 +32,7 @@ I have some thoughts on how this list pertains to `elm-css`.
 
 [Radium](https://github.com/FormidableLabs/radium) uses the "embrace inline styles" this presentation (which you should totally watch!) discusses.
 
-## Injecting into a `<style>` element
+### Injecting into a `<style>` element
 
 The "inline styles" approach has some serious drawbacks, though. One is performance; [Pete Hunt noted](https://medium.com/smyte/announcing-jsxstyle-1-0-3ef469d1863a#a23c):
 
@@ -42,7 +44,7 @@ Another downside (also noted in that article) is that you can't use pseudo-class
 
 [Aphrodite](https://github.com/Khan/aphrodite), [`jsxstyle`](https://medium.com/smyte/announcing-jsxstyle-1-0-3ef469d1863a#.x9f914339), and [`styled-components`](https://www.smashingmagazine.com/2017/01/styled-components-enforcing-best-practices-component-based-systems/), among others, use this approach.
 
-## Preprocessors
+### Preprocessors
 
 The "preprocess a different language into a `.css` file at build time" approach has been around for a long time. `elm-css` was originally built to be a preprocessor, and was directly influenced by [Sass](http://sass-lang.com/) and [Stylus](http://stylus-lang.com/). Since then [PostCSS](http://postcss.org/) has been released as well.
 
