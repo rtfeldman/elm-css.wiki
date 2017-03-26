@@ -10,9 +10,7 @@ There are [a ton of different approaches to CSS styling](https://github.com/Mich
 
 ## Inline Styles
 
-Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate .css file, with the possible exception of a few situational inline styles like a `display:none` for hiding things. And even then, you still feel like a class called `hidden` might be better.
-
-[The presentation](https://speakerdeck.com/vjeux/react-css-in-js) calls out some shortcomings of the .css file approach:
+Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate `.css` file, with the possible exception of a few situational inline styles. [The presentation](https://speakerdeck.com/vjeux/react-css-in-js) calls out some shortcomings of the .css file approach:
 
 1. Global Namespace
 2. Dependencies
