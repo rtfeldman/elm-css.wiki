@@ -40,7 +40,9 @@ The "inline styles" approach has some serious drawbacks, though. One is performa
 
 This approach seems to perform particularly slowly [in comparison to `.css` files](https://www.ctheu.com/2015/08/17/react-inline-styles-vs-css-stupid-benchmark/#conclusion).
 
-Another downside (also noted in Pete's article) is that you can't use pseudo-classes, pseudo-elements, or media queries in inline styles. This is a big usability hit. One way to solve it is to build up per-element descriptions of the styles you want, and then inject them into a `<style>` element which the library controls. It can automatically generate classes behind the scenes, so you get the UX of inline styles but with better performance and while getting to use pseudo-classes, media queries, etc.
+Another downside (also noted in Pete's article) is that you can't use pseudo-classes, pseudo-elements, or media queries in inline styles. This is a big usability hit.
+
+One way to "get the best of both worlds" is to have a library build up per-element descriptions of the styles you want, and then inject them into a `<style>` element which the library controls. It can automatically generate classes behind the scenes to attach the right styles to the right elements, so you get the UX of inline styles but with better performance and while getting to use pseudo-classes, media queries, etc.
 
 [Aphrodite](https://github.com/Khan/aphrodite), [`jsxstyle`](https://medium.com/smyte/announcing-jsxstyle-1-0-3ef469d1863a#.x9f914339), and [`styled-components`](https://www.smashingmagazine.com/2017/01/styled-components-enforcing-best-practices-component-based-systems/), among others, use this approach.
 
