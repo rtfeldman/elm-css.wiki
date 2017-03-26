@@ -2,7 +2,7 @@
 
 This is where I see `elm-css` going in the long term.
 
-**tl;dr** like [CSS Modules](https://github.com/css-modules/css-modules), except without `composes` (gzip makes it moot if you have mixins) and where you can define the styles in the same file as your view, but still compile them to a separate `.css` file. Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just class name literals.
+**tl;dr** like [CSS Modules](https://github.com/css-modules/css-modules), except without `composes` (gzip makes it moot if you have mixins) and where you can define the styles in the same file as your view, but still compile them to a separate `.css` file. Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just classname literals.
 
 Now for the reasoning! There are [a ton of different approaches to CSS styling](https://github.com/MicheleBertoli/css-in-js) that are seeing use in the industry, so let's talk about some of them.
 
