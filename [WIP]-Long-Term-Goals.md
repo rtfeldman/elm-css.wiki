@@ -8,9 +8,7 @@ Now for the reasoning!
 
 ## State of the Industry
 
-Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been:
-
-Put all your CSS in a separate .css file, with the possible exception of a few situational inline styles like a `display:none` for hiding things. And even then, you still feel like a class called `hidden` might be better.
+Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate .css file, with the possible exception of a few situational inline styles like a `display:none` for hiding things. And even then, you still feel like a class called `hidden` might be better.
 
 The "separate .css file" approach has some benefits. The styles [load a lot faster](https://www.ctheu.com/2015/08/17/react-inline-styles-vs-css-stupid-benchmark/#conclusion), and once they're loaded, they get cached separately from the rest of the page—relevant when loading and viewing multiple pages. You can already use this approach in `elm-css`.
 
@@ -32,10 +30,14 @@ The "separate .css file" approach has some benefits. The styles [load a lot fast
 
 On the other hand, the "inline styles" approach recommended by the above presentation (which you should totally watch!) has some different benefits. You can write your styles right there in your view logic rather than having to keep them in a separate file. There's a performance penalty on load, and download sizes for multiple views increase because you miss out on caching.
 
-There are other approaches...
+## Other Approaches
 
 https://github.com/css-modules/css-modules
 https://github.com/threepointone/glamor
 https://github.com/styled-components/styled-components
+
+## Reliability without Runtime Cost
+
+The CSS spec is large, and since `elm-css` aspires to present a reliable API to it, `elm-css` has (and will always have) a lot of functions in it. This means that even assuming Dead Code Elimination, anyone who uses `elm-css` for runtime (inline) style creation will get a larger and larger JS download the more different CSS properties they use.
 
 [ WIP ]
