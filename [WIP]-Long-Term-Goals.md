@@ -2,9 +2,11 @@
 
 This is where I see `elm-css` going in the long term.
 
-**tl;dr** like [CSS Modules](https://github.com/css-modules/css-modules), except without `composes` (gzip makes it moot if you have mixins) and where you can define the styles in the same file as your view, but still compile them to a separate `.css` file. Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just classname literals.
+**tl;dr** basically like [CSS Modules](https://github.com/css-modules/css-modules), except you can define the styles in the same file as your view, yet still compile them to a separate `.css` file. (Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just classname literals.)
 
-Now for the reasoning! There are [a ton of different approaches to CSS styling](https://github.com/MicheleBertoli/css-in-js) that are seeing use in the industry, so let's talk about some of them.
+The big question is **whether styles should be assembled at build time or at runtime.** It turns out to be a complicated question with a clear answer at the end. The rest of this document explains the reasoning that leads to the conclusion.
+
+There are [a ton of different approaches to CSS styling](https://github.com/MicheleBertoli/css-in-js) that are seeing use in the industry, and it's important to consider their benefits and drawbacks.
 
 ## Inline Styles
 
@@ -71,6 +73,8 @@ Another problem that `elm-css` has which, say, [`styled-components`](https://git
 It's possible to further optimize time to interaction by [separating "critical styles" from the rest](https://gomakethings.com/inlining-critical-css-for-better-web-performance/) and loading them differently.
 
 Fortunately for those who need this, it's already possible in `elm-css`.
+
+Another factor to consider is that precompiled styles benefit more from gzip. The reason `elm-css` supports `mixin` (but not an inheritance feature like `@extend` from Sass or `composes` from CSS Modules) is that [in practice these inheritance features are worse for both performance **and** download size (because of gzip) than mixins](https://csswizardry.com/2016/02/mixins-better-for-performance/), making them turn out to be footguns that should never be used for any reason.
 
 ### Choosing a Winner
 
