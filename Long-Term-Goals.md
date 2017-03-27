@@ -72,7 +72,7 @@ In the same way that it's essentially impossible for runtime CSS to have the per
 
 Another problem that `elm-css` has which, say, [`styled-components`](https://github.com/styled-components/styled-components) does not, is that `elm-css` aspires to present a reliable interface to the enormous CSS spec. This means that `elm-css` has (and will always have) a lot of functions in it. This means that even assuming ideal Dead Code Elimination, anyone who uses `elm-css` for runtime style creation will accumulate a larger and larger JS download the more different CSS properties they happen to be using.
 
-### Further Optimizations
+### Optimizations
 
 Another factor to consider is that precompiled styles benefit more from gzip. The reason `elm-css` supports `mixin` (but not an inheritance feature like `@extend` from Sass or `composes` from CSS Modules) is that [in practice these inheritance features are worse for both performance **and** download size (because of gzip) than mixins](https://csswizardry.com/2016/02/mixins-better-for-performance/), making them turn out to be footguns that should never be used for any reason.
 
@@ -96,7 +96,7 @@ Here are the pros and cons in this world, assuming we are talking about the sort
 
 #### Benefits of build-time CSS
 
-* Less CPU intensive. The browser is dealing with a hardcoded string literal (the classname) which indexes into a lookup table of cached styles. Systems which construct and combine objects to accomplish the same thing are always going to be more CPU-intensive.
+* Uses fewer system resources. The browser is dealing with a hardcoded string literal (the classname) which indexes into a lookup table of cached styles. Systems which construct and combine objects to accomplish the same thing are going to use strictly more CPU and memory to describe the same style.
 * Less JS to download. In the runtime CSS approach, the actual functions have to exist in the JS, meaning there are more functions for the end user to download.
 * Parallelization. Browsers can download CSS files and parse them [in parallel with `script` tags on the page](http://webmasters.stackexchange.com/a/69541).
 * Caching. Browsers cache `.css` files and do not cache styles that are attached to elements.
