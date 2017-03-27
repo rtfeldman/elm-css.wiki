@@ -119,3 +119,5 @@ Conversely, if we embrace build-time CSS and ever need state-based declarations,
 ## Conclusion
 
 With all this in mind, it seems clear that **build-time CSS is the right default.** There are many significant performance benefits, and the drawbacks are both minor in comparison and easy to work around.
+
+In the long term, `elm-css` should build toward being a preprocessor in which you never have to define class names by hand, can define styles in the same file as views, and all the compiled `.js` knows about is the string literal for the generated class name.
