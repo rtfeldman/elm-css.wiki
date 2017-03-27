@@ -56,7 +56,7 @@ One problem build-time CSS has always had is namespace collisions. What if you n
 
 It would be better if build-time CSS didn't have this downside, and [CSS Modules](https://github.com/css-modules/css-modules) offers a solution. It's a preprocessor that auto-generates classnames at build time, based on the hash of the declarations in that style. It also automatically synchronizes those classnames with the classnames used in the corresponding JS code, making namespace collisions effectively impossible.
 
-Generating classnames removes the downside that made build-time CSS more error-prone than runtime CSS. `elm-css` can and should offer something like this, but does not yet.
+Generating classnames removes the downside that made build-time CSS more error-prone than runtime CSS. `elm-css` can and should offer something like this, but does not yet. Perhaps when it does, it should directly auto-generate an `Attribute msg` which contains a `class` value (now that multiple `class` attributes stack), so it would not be possible to mess up the class name even by accident.
 
 Unlike most other preprocessors ([jss](https://github.com/cssinjs/jss) being an exception), `elm-css` at build-time has no difference in expressivity compared to runtime. In either case you have access to the complete Elm language—modules, functions, Elm's entire package ecosystem, etc. Also, because `elm-css` styles are written in Elm, you can put your styles in the same files as your views and still compile them to `.css` files.
 
