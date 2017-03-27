@@ -74,11 +74,9 @@ Another problem that `elm-css` has which, say, [`styled-components`](https://git
 
 ### Further Optimizations
 
-It's possible to further optimize time to interaction by [separating "critical styles" from the rest](https://gomakethings.com/inlining-critical-css-for-better-web-performance/) and loading them differently.
-
-Fortunately for those who need this, it's already possible in `elm-css`.
-
 Another factor to consider is that precompiled styles benefit more from gzip. The reason `elm-css` supports `mixin` (but not an inheritance feature like `@extend` from Sass or `composes` from CSS Modules) is that [in practice these inheritance features are worse for both performance **and** download size (because of gzip) than mixins](https://csswizardry.com/2016/02/mixins-better-for-performance/), making them turn out to be footguns that should never be used for any reason.
+
+One final thing to note: it's possible to further optimize time to interaction by [separating "critical styles" from the rest](https://gomakethings.com/inlining-critical-css-for-better-web-performance/) and loading them differently. Fortunately for those who need this, it's already possible in `elm-css`, so this is a non-issue here.
 
 ### Choosing a Winner
 
