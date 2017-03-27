@@ -12,7 +12,7 @@ There are [a ton of different approaches to CSS styling](https://github.com/Mich
 
 ### Inline Styles
 
-Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate `.css` file, with the possible exception of a few situational inline styles. [The presentation](https://speakerdeck.com/vjeux/react-css-in-js) calls out some shortcomings of the .css file approach:
+Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate `.css` file, with the possible exception of a few situational inline styles. The presentation calls out some shortcomings of the `.css` file approach:
 
 1. Global Namespace
 2. Dependencies
@@ -20,21 +20,21 @@ Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerd
 4. Minification
 5. Sharing Constants
 6. Non-deterministic Resolution
-7. Isolation
+7. Breaking Isolation
 
 I have some thoughts on how this list pertains to `elm-css`.
 
-* Because `elm-css` lets you write stylesheets in Elm, you get dependencies and sharing constants for free.
-* I was surprised how in the presentation, "Dead Code Elimination" turned out to be "Dead Code Elimination where the programmer does it by hand"—and since `elm-css` easily lets you sharing constants between view code and stylesheets, manual cleanup gets a lot easier. That said, in the future, *automatic* dead code elimination on `elm-css` stylesheets seems plausible—courtesy of a future `elm-make` release.
-* `elm-css` has `namespace` to help with the Global Namespace problem, but it's not a bulletproof solution. We can do better.
-* I doubt minifying classnames moves the needle for most of us, especially once the stylesheets are gzipped. At Facebook's scale, though, the traffic coefficient means that every byte shaved is a pile of money, so maybe this is a reasonable thing to consider.
-* Non-deterministic resolution and Breaking Isolation could be resolved by a helper library that exposes a "safe subset" of `elm-css` where doing things like increasing specificity or breaking isolation is an error at build time.
+* `elm-css` has `namespace` to help with the Global Namespace problem (#1), but it's not a bulletproof solution. We can do better.
+* Because `elm-css` lets you write stylesheets in Elm, we get dependencies (#2) and sharing constants (#5) for free.
+* I was surprised how in the presentation, "Dead Code Elimination" (#3) turned out to be "Dead Code Elimination where the programmer does it by hand"—and since `elm-css` easily lets you sharing constants between view code and stylesheets, manual cleanup gets a lot easier. That said, in the future, *automatic* dead code elimination on `elm-css` stylesheets seems plausible—courtesy of a future `elm-make` release.
+* I doubt minifying classnames (#4) moves the needle for most of us, especially once the stylesheets are gzipped. At Facebook's scale, though, the traffic coefficient means that every byte shaved is a bunch of money, so maybe this is a reasonable thing to consider at their size.
+* Non-deterministic Resolution (#6) and Breaking Isolation (#7) could be resolved by a helper library that exposes a "safe subset" of `elm-css` where doing things like increasing specificity or breaking isolation is a validation error. I'm not sure if something like this should be in scope for `elm-css` itself, but it seems reasonable. It's doable regardless of whether stylesheets are assembled at build time or at runtime.
 
-[Radium](https://github.com/FormidableLabs/radium) uses the "embrace inline styles" this presentation (which you should totally watch!) discusses.
+[Radium](https://github.com/FormidableLabs/radium) uses the "embrace inline styles" approach this presentation discusses.
 
 ### Injecting into a `<style>` element
 
-The "inline styles" approach has some serious drawbacks, though. One is performance; [Pete Hunt noted](https://medium.com/smyte/announcing-jsxstyle-1-0-3ef469d1863a#a23c):
+The "inline styles" approach has some serious drawbacks. One is performance; [Pete Hunt noted](https://medium.com/smyte/announcing-jsxstyle-1-0-3ef469d1863a#a23c):
 
 > inserting huge strings of inline styles caused serious performance problems (several hundred millisecond pauses or more) at Smyte.
 
