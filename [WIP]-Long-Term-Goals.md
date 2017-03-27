@@ -52,7 +52,7 @@ The "preprocess a different language into a `.css` file at build time" approach 
 
 To differentiate between this approach and the above two approaches (inline styles and `<style>` element injection), I'll refer to preprocessors (and handwritten `.css` files) as "build-time CSS" and to the others as "runtime CSS."
 
-One problem build-time CSS has always had is namespace collisions. What if you name a class `menu` in one file and then also name a class `menu` in a different file, but they're meant to style different elements? You may get some really unpleasant surprises if you do this accidentally. Trying to avoid this is why `elm-css` ships with a `namespace` transformation, but it's not a bulletproof solution, and using it takes (relatively minor) effort.
+One problem build-time CSS has always had is namespace collisions. What if you name a class `.menu` in one file and then also name a class `.menu` in a different file, but they're meant to style different menus? The browser will not complain if you do this; instead, you'll probably get some nasty styling bugs. Trying to avoid this is why `elm-css` ships with a `namespace` transformation, but it's not a bulletproof solution, and using it takes nontrivial effort.
 
 It would be better if build-time CSS didn't have this downside, and [CSS Modules](https://github.com/css-modules/css-modules) offers a solution. It's a preprocessor that auto-generates classnames at build time, based on the hash of the declarations in that style. It also automatically synchronizes those classnames with the classnames used in the corresponding JS code, making namespace collisions effectively impossible.
 
