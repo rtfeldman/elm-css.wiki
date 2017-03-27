@@ -58,7 +58,9 @@ It would be better if build-time CSS didn't have this downside, and [CSS Modules
 
 Generating classnames removes the downside that made build-time CSS more error-prone than runtime CSS. `elm-css` can and should offer something like this, but does not yet.
 
-Unlike most other preprocessors ([jss](https://github.com/cssinjs/jss) being an exception), `elm-css` at build-time has no difference in expressivity compared to runtime. In either case you have access to the complete Elm language—modules, functions, Elm's entire package ecosystem, etc. Also, because `elm-css` styles are written in Elm, you can put your styles in the same files as your views and still compile them to `.css` files. Dead Code Elimination can make this have no impact on the compiled `.js` file; to end users, it would be as if the styles had been defined in a completely separate file all along.
+Unlike most other preprocessors ([jss](https://github.com/cssinjs/jss) being an exception), `elm-css` at build-time has no difference in expressivity compared to runtime. In either case you have access to the complete Elm language—modules, functions, Elm's entire package ecosystem, etc. Also, because `elm-css` styles are written in Elm, you can put your styles in the same files as your views and still compile them to `.css` files.
+
+Dead Code Elimination can make this have no impact on the compiled `.js` file; to end users, it would be as if the styles had been defined in a completely separate file all along.
 
 ## Comparing build-time CSS to runtime CSS
 
