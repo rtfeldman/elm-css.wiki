@@ -118,7 +118,7 @@ We can boil this comparison down to:
 * Runtime CSS can dynamically set properties based on current state
 * Build-time CSS has many performance benefits
 
-Aside from edge cases such as state-based theming (which will naturally gravitates toward the `<style>` approach until IE11 support becomes sufficiently unimportant that [CSS Variables](caniuse.com/#feat=css-variables) can fill this role instead), the number of properties that *need* to be set based on current state tends to be extremely small. With a library like [`mdgriffith/elm-style-animation`](https://github.com/mdgriffith/elm-style-animation) to do things like animating `opacity` or `left`, it becomes vanishingly small.
+Aside from edge cases such as state-based theming (which will naturally gravitates toward the `<style>` approach until Internet Explorer support becomes sufficiently unimportant that [CSS Variables](caniuse.com/#feat=css-variables) can fill this role instead), the number of properties that *need* to be set based on current state tends to be extremely small. With a library like [`mdgriffith/elm-style-animation`](https://github.com/mdgriffith/elm-style-animation) to do things like animating `opacity` or `left`, it becomes vanishingly small.
 
 For those few cases where it's still required, the performance penalty of using the `style` attribute seems likely to be insignificant. Having those few styles unverified (and thus more error-prone) is probably not the end of the world if it's isolated to that one tiny piece of the code base, and even if it were, writing a tiny library that only added types to those few properties (`opacity`, `left`, etc.) would probably be a more reasonable solution than importing all of `elm-css`.
 
