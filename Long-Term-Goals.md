@@ -1,5 +1,3 @@
-# Long-Term Goals
-
 This is where I see `elm-css` going in the long term. It's not a roadmap or timetable, just an exploration of which direction makes the most sense.
 
 **tl;dr** basically like [CSS Modules](https://github.com/css-modules/css-modules), except you can define the styles in the same file as your view, yet still compile them to a separate `.css` file. (Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just classname literals.)
