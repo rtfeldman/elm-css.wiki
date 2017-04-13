@@ -50,7 +50,7 @@ One concrete benefit of putting the `<style>` in the `<head>` is that it's "safe
 
 One concrete downside for `elm-css` in particular of `<head>` injection is that it would remove an invariant that has always existed: Elm libraries only affect the DOM subtree in which their programs are embedded. (That is, some part of the `<body>`.) Giving `elm-css` the ability to perform `<head>` injection would break this invariant, leading to questions such as "what happens if multiple Elm programs are doing this on the same page?" and creating a larger surface area to cover when debugging.
 
-Since there seems to be no meaningful benefit to putting `<style>` elements in the `<head>` instead of in the `<body>` (which is already possible), at least one meaningful downside in addition to the usual "let's not make the API more complex without good reason" downside...pursuing support for `<head>` injection does not make sense as a long-term goal for `elm-css`.
+Since there seems to be no meaningful benefit to putting `<style>` elements in the `<head>` instead of in the `<body>` (which is already possible), and there is at least one meaningful downside in addition to the usual "let's not make the API more complex without good reason" downside...pursuing support for `<head>` injection does not make sense as a long-term goal for `elm-css`.
 
 ### Preprocessors
 
