@@ -4,7 +4,7 @@ This is where I see `elm-css` going in the long term. It's not a roadmap or time
 
 ## Background
 
-The big question is **whether styles should be assembled at build time or at runtime.** It turns out to be a complicated question with a clear answer at the end. The rest of this document explains the reasoning that leads to the conclusion.
+The big question is **whether `elm-css` should assemble styles at build time or at runtime.** It turns out to be a complicated question with a clear answer at the end. The rest of this document explains the reasoning that leads to the conclusion.
 
 There are [a ton of different approaches to CSS styling](https://github.com/MicheleBertoli/css-in-js) that are seeing use in the industry, and it's important to consider their benefits and drawbacks.
 
