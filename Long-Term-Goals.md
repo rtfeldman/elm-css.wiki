@@ -10,7 +10,9 @@ There are [a ton of different approaches to CSS styling](https://github.com/Mich
 
 ### Inline Styles
 
-Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate `.css` file, with the possible exception of a few situational inline styles. The presentation calls out some shortcomings of the `.css` file approach:
+Prior to Christopher Chedeau's [presentation about "CSS in JS"](https://speakerdeck.com/vjeux/react-css-in-js) in 2014, the consensus best practice for years had been to put all your CSS in a separate `.css` file (or compile such a `.css` file using a preprocessor), with the possible exception of a few situational inline styles.
+
+The presentation calls out some shortcomings of the `.css` file approach:
 
 1. Global Namespace
 2. Dependencies
