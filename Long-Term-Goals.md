@@ -24,7 +24,7 @@ I have some thoughts on how this list pertains to `elm-css`.
 
 * `elm-css` has `namespace` to help with the Global Namespace problem (#1), but it's not a bulletproof solution. We can do better.
 * Because `elm-css` lets you write stylesheets in Elm, we get dependencies (#2) and sharing constants (#5) for free.
-* I was surprised how in the presentation, "Dead Code Elimination" (#3) turned out to be "Dead Code Elimination where the programmer does it by hand"—and since `elm-css` easily lets you share constants between view code and stylesheets, manual cleanup gets a lot easier. That said, in the future, *automatic* dead code elimination on `elm-css` stylesheets seems plausible—courtesy of a future `elm-make` release.
+* I was surprised how in the presentation, "Dead Code Elimination" (#3) turned out to be "Dead Code Elimination where the programmer does it by hand"—and since `elm-css` easily lets you share constants between view code and stylesheets, manual cleanup gets a lot easier. That said, *automatic* dead code elimination on `elm-css` stylesheets should also be arriving for free in the next release of the Elm compiler.
 * I doubt minifying classnames (#4) moves the needle for most of us, especially once the stylesheets are gzipped. At Facebook's scale, though, the traffic coefficient means that every byte shaved is a bunch of money, so maybe this is a reasonable thing to consider at their size.
 * Non-deterministic Resolution (#6) and Breaking Isolation (#7) could be resolved by a helper library that exposes a "safe subset" of `elm-css` where doing things like increasing specificity or breaking isolation is a validation error. I'm not sure if something like this should be in scope for `elm-css` itself, but it seems reasonable. It's doable regardless of whether stylesheets are assembled at build time or at runtime.
 
@@ -66,7 +66,7 @@ Generating classnames removes the downside that made build-time CSS more error-p
 
 Unlike most other preprocessors ([jss](https://github.com/cssinjs/jss) being an exception), `elm-css` at build-time has no difference in expressivity compared to runtime. In either case you have access to the complete Elm language—modules, functions, Elm's entire package ecosystem, etc. Also, because `elm-css` styles are written in Elm, you can put your styles in the same files as your views and still compile them to `.css` files.
 
-Dead Code Elimination can make this have no impact on the compiled `.js` file; to end users, it would be as if the styles had been defined in a completely separate file all along.
+Dead Code Elimination means this has no impact on the compiled `.js` file; to end users, it would be as if the styles had been defined in a completely separate file all along.
 
 ## Comparing build-time CSS to runtime CSS
 
