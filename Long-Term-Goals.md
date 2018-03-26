@@ -1,3 +1,5 @@
+**EDIT:** After sharing this document with many people, I ended up at a different conclusion: that going runtime-only was the better approach! I need to write up a blog post about the whole process, but I [talked about it a bunch on Elm Town](https://elmtown.audio/evolution-api-part-2-richard-feldman) in the meantime.
+
 This is where I see `elm-css` going in the long term. It's not a roadmap or timetable, just an exploration of which direction makes the most sense.
 
 **tl;dr** basically like [CSS Modules](https://github.com/css-modules/css-modules), except you can define the styles in the same file as your view (like [`glamor`](https://github.com/threepointone/glamor), or, with one helper function, [glamorous](https://github.com/paypal/glamorous)), yet still compile them to a separate `.css` file. (Dead code elimination means nothing `elm-css` related ends up in compiled `.js` files, just classname literals.)
