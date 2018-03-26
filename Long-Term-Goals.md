@@ -1,4 +1,4 @@
-**EDIT:** After sharing this document with many people, I ended up at a different conclusion: that going runtime-only was the better approach! I need to write up a blog post about the whole process, but I [talked about it a bunch on Elm Town](https://elmtown.audio/evolution-api-part-2-richard-feldman) in the meantime.
+> **EDIT:** After sharing this document with many people, I ended up at a different conclusion: that going runtime-only was the better approach! I need to write up a blog post about the whole process, but I [talked about it a bunch on Elm Town](https://elmtown.audio/evolution-api-part-2-richard-feldman) in the meantime.
 
 This is where I see `elm-css` going in the long term. It's not a roadmap or timetable, just an exploration of which direction makes the most sense.
 
