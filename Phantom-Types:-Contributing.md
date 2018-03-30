@@ -6,6 +6,8 @@ Previously the linking policy was to either link to MDN or not to bother writing
 
 I originally linked to MDN for all the docs, but I've since discovered [CSS Tricks](https://css-tricks.com) has some really well-written guides on how to use various properties and values in practice, and those articles tend to link to MDN documentation at the end anyway. So the new policy is to link to CSS Tricks if there's an appropriate article for that value, and to fall back on linking directly to MDN if CSS Tricks happens not to have anything relevant.
 
+Don't worry about tests for now. I decided against trying to get them compiling along the way; seems easier to wait until everything is converted, at which point the tests will hopefully reveal any accidental regressions in implementations.
+
 ## Contribution Checklist
 
 - [ ] Each `Value` is an **open record** with a single field. The field's name is the value's name, and its type is `Supported`. For example `foo : Value { provides | foo : Supported }`
