@@ -12,3 +12,4 @@ I originally linked to MDN for all the docs, but I've since discovered [CSS Tric
 - [ ] Each function returning `Style` accepts a **closed record** of `Supported` fields, which always includes `inherit`, `initial`, and `unset` because all CSS properties support those three values! For example, `borderFoo : Value { foo : Supported, bar : Supported, inherit : Supported, initial : Supported, unset : Supported } -> Style`
 - [ ] Every exposed value has documentation which includes at least 1 code sample.
 - [ ] Documentation links to to a CSS Tricks article if available, and MDN if not.
+- [ ] Make a pull request against the `phantom-types` branch, not `master`!
