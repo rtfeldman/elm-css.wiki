@@ -13,5 +13,5 @@ Don't worry about tests for now. I decided against trying to get them compiling 
 - [ ] Each `Value` is an **open record** with a single field. The field's name is the value's name, and its type is `Supported`. For example `foo : Value { provides | foo : Supported }`
 - [ ] Each function returning `Style` accepts a **closed record** of `Supported` fields, which always includes `inherit`, `initial`, and `unset` because all CSS properties support those three values! For example, `borderFoo : Value { foo : Supported, bar : Supported, inherit : Supported, initial : Supported, unset : Supported } -> Style`
 - [ ] Every exposed value has documentation which includes at least 1 code sample.
-- [ ] Documentation links to to a CSS Tricks article if available, and MDN if not.
+- [ ] Documentation links to to a [**CSS Tricks** article](https://css-tricks.com/) if available, and [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS) if not.
 - [ ] Make a pull request against the `phantom-types` branch, not `master`!
